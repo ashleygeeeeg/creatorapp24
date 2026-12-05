@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "LuckyVault Casino",
+    "slug": "luckyvault-casino",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.luckyvault.casino" },
+    "android": { "package": "com.luckyvault.casino", "edgeToEdgeEnabled": true },
+    "splash": { "backgroundColor": "#090a0e" }
+  }
+}
