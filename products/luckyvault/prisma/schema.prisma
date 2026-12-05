@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AccountStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  SELF_EXCLUDED
+  CLOSED
+}
+
+enum LedgerType {
+  DEPOSIT
+  WITHDRAWAL
+  WAGER
+  WIN
+  BONUS
+  ADJUSTMENT
+  REVERSAL
+}
+
+enum GameStatus {
+  CREATED
+  ACTIVE
+  SETTLED
+  VOIDED
+}
+
+model Player {
+  id             String        @id @default(cuid())
+  email          String        @unique
+  status         AccountStatus @default(PENDING)
+  dateOfBirth    DateTime?
+  kycStatus      String        @default("NOT_STARTED")
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  sessions       GameSession[]
+  ledgerEntries  LedgerEntry[]
+  saferPlay      SaferPlayProfile?
+}
+
+model JurisdictionDecision {
+  id                String   @id @default(cuid())
+  playerId          String
+  jurisdiction      String
+  provider          String
+  providerReference String?
+  allowed           Boolean  @default(false)
+  reasonCode        String
+  checkedAt         DateTime @default(now())
+  expiresAt         DateTime
+  @@index([playerId, checkedAt])
+}
+
+model GameSession {
+  id             String     @id @default(cuid())
+  playerId       String
+  gameSlug       String
+  status         GameStatus @default(CREATED)
+  provider       String?
+  providerRound  String?
+  currency       String?
+  stakeMinor     BigInt?
+  payoutMinor    BigInt?
+  createdAt      DateTime   @default(now())
+  settledAt      DateTime?
+  player         Player     @relation(fields: [playerId], references: [id])
+  @@index([playerId, createdAt])
+  @@unique([provider, providerRound])
+}
+
+model LedgerEntry {
+  id             String     @id @default(cuid())
+  playerId       String
+  type           LedgerType
+  currency       String
+  amountMinor    BigInt
+  idempotencyKey String     @unique
+  reference      String?
+  metadata       Json?
+  createdAt      DateTime   @default(now())
+  player         Player     @relation(fields: [playerId], references: [id])
+  @@index([playerId, createdAt])
+}
+
+model SaferPlayProfile {
+  id                 String   @id @default(cuid())
+  playerId           String   @unique
+  dailyDepositLimit  BigInt?
+  weeklyDepositLimit BigInt?
+  monthlyDepositLimit BigInt?
+  sessionLimitMinutes Int?
+  coolingOffUntil    DateTime?
+  selfExcludedAt     DateTime?
+  updatedAt          DateTime @updatedAt
+  player             Player   @relation(fields: [playerId], references: [id])
+}
