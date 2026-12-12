@@ -16,7 +16,7 @@ export default function HomePage() {
         <a className="brand" href="#"><span className="brand-mark">LV</span><span>LUCKY<span className="gold">VAULT</span></span></a>
         <nav><a href="#games">Games</a><a href="#safety">Player protection</a><a href="#status">Launch status</a></nav>
         <button className="menu-button" aria-label="Open menu"><Menu size={20}/></button>
-        <span className="preview-pill"><span/> PLATFORM PREVIEW</span>
+        <span className="preview-pill"><span/> MICHIGAN PREVIEW</span>
       </header>
 
       <section className="hero">
@@ -45,7 +45,7 @@ export default function HomePage() {
 
       <section className="status-banner" id="status">
         <div className="status-icon"><ShieldCheck size={22}/></div>
-        <div><strong>Ohio launch status: real-money play disabled</strong><p>Ohio does not currently authorize standalone online casino wagering. This site is a product preview only.</p></div>
+        <div><strong>Michigan launch status: regulatory approval required</strong><p>LuckyVault is a product preview. Real-money play requires an eligible Michigan casino operator partner, applicable MGCB licenses and approvals, certified games, and approved geolocation. Ohio is blocked.</p></div>
         <span className="status-tag">PREVIEW ONLY</span>
       </section>
 
@@ -76,7 +76,7 @@ export default function HomePage() {
         <div className="safety-items"><div><ShieldCheck/><span><strong>Safer play controls</strong><small>Limits, time-outs, and self-exclusion roadmap</small></span></div><div><LockKeyhole/><span><strong>Identity and account security</strong><small>Age checks, MFA, and fraud controls planned</small></span></div><div><CircleDollarSign/><span><strong>Financial integrity</strong><small>Auditable ledger architecture; no live funds</small></span></div></div>
       </section>
 
-      <footer><a className="brand" href="#"><span className="brand-mark">LV</span><span>LUCKY<span className="gold">VAULT</span></span></a><span>© 2026 LuckyVault Casino · Product preview</span><span>Not accepting wagers or deposits.</span></footer>
+      <footer><a className="brand" href="#"><span className="brand-mark">LV</span><span>LUCKY<span className="gold">VAULT</span></span></a><span>© 2026 LuckyVault Casino · Michigan product preview</span><span>Not accepting wagers or deposits.</span></footer>
     </main>
   );
 }
