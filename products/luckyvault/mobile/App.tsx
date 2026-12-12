@@ -16,7 +16,7 @@ export default function App() {
         <View style={styles.header}>
           <View style={styles.logo}><Text style={styles.logoText}>LV</Text></View>
           <Text style={styles.brand}>LUCKY<Text style={styles.gold}>VAULT</Text></Text>
-          <Text style={styles.preview}>PREVIEW</Text>
+          <Text style={styles.preview}>MI PREVIEW</Text>
         </View>
         <View style={styles.hero}>
           <Text style={styles.eyebrow}>THE CASINO EXPERIENCE, REIMAGINED</Text>
@@ -24,8 +24,8 @@ export default function App() {
           <Text style={styles.body}>A premium casino platform foundation designed around transparency, security, and player protection.</Text>
         </View>
         <View style={styles.notice}>
-          <Text style={styles.noticeTitle}>Ohio launch status: preview only</Text>
-          <Text style={styles.noticeBody}>Real-money deposits, wagering, and withdrawals are disabled. Ohio does not currently authorize standalone online casino games.</Text>
+          <Text style={styles.noticeTitle}>Michigan launch: regulatory approval required</Text>
+          <Text style={styles.noticeBody}>Real-money deposits, wagering, and withdrawals are disabled. Launch requires an eligible Michigan casino operator partner, applicable MGCB licenses and approvals, certified games, and approved geolocation. Ohio is blocked.</Text>
         </View>
         <Text style={styles.sectionTitle}>GAME COLLECTION</Text>
         {games.map((game, index) => (
@@ -38,7 +38,7 @@ export default function App() {
             <Text style={styles.status}>IN DEVELOPMENT</Text>
           </View>
         ))}
-        <Text style={styles.footer}>LUCKYVAULT CASINO · PRODUCT PREVIEW{"\n"}Not accepting wagers or deposits.</Text>
+        <Text style={styles.footer}>LUCKYVAULT CASINO · MICHIGAN PREVIEW{"\n"}Not accepting wagers or deposits.</Text>
       </ScrollView>
     </SafeAreaView>
   );
