@@ -1,6 +1,5 @@
 """Tests for chat endpoints."""
 
-import os
 from fastapi.testclient import TestClient
 from unittest.mock import patch, AsyncMock, MagicMock
 
@@ -128,35 +127,24 @@ class TestChatWithAI:
                 "has_free_build": True,
             }
         )
-        mock_db.users = make_collection(
-            find_one={
-                "id": "test-user-id",
-                "email": "test@example.com",
-                "name": "Test User",
-                "created_at": "2024-01-01T00:00:00",
-                "build_count": 0,
-                "has_free_build": True,
-            }
-        )
-        # Temporarily remove LLM key
-        old_key = os.environ.get("EMERGENT_LLM_KEY")
-        os.environ["EMERGENT_LLM_KEY"] = ""
+        mock_db.builds = make_collection(count=0)
+        mock_db.chat_history = make_collection(items=[])
 
-        # Need to reimport to pick up the change
-        import importlib
         import backend.server
 
-        importlib.reload(backend.server)
-        from backend.server import app as reloaded_app
-
-        test_client = TestClient(reloaded_app)
-
-        headers = {
-            "Authorization": f"Bearer {create_token('test-user-id', 'test@example.com')}"
-        }
-        response = test_client.post(
-            "/api/chat", json={"message": "Hello"}, headers=headers
-        )
+        old_key = backend.server.EMERGENT_LLM_KEY
+        backend.server.EMERGENT_LLM_KEY = ""
+        try:
+            headers = {
+                "Authorization": (
+                    f"Bearer {create_token('test-user-id', 'test@example.com')}"
+                )
+            }
+            response = client.post(
+                "/api/chat", json={"message": "Hello"}, headers=headers
+            )
+        finally:
+            backend.server.EMERGENT_LLM_KEY = old_key
 
         assert response.status_code == 200
         data = response.json()
@@ -165,10 +153,6 @@ class TestChatWithAI:
             "local mock" in data["response"].lower()
             or "Partner in Crime" in data["response"]
         )
-
-        # Restore key
-        if old_key:
-            os.environ["EMERGENT_LLM_KEY"] = old_key
 
     @patch("backend.server.db")
     @patch("backend.server.LlmChat")
