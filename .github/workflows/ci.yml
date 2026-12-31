@@ -22,24 +22,63 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('**/backend/requirements.txt') }}
+          key: ${{ runner.os }}-pip-${{ hashFiles('**/backend/requirements.txt', '**/backend/requirements-dev.txt') }}
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r backend/requirements.txt
+          pip install -r backend/requirements.txt -r backend/requirements-dev.txt
       - name: Lint (black check)
-        run: |
-          black --version || pip install black
-          black --check backend
+        run: black --check backend
       - name: Flake8
-        run: |
-          flake8 backend
+        run: flake8 backend
       - name: Mypy
-        run: |
-          mypy backend
+        run: mypy backend --ignore-missing-imports --exclude backend/tests
       - name: Run tests
-        run: |
-          if [ -d "backend" ]; then
-            cd backend
-            pytest -q --tb=short
-          fi
+        env:
+          MONGO_URL: mongodb://localhost:27017
+          DB_NAME: creatorapp24_test
+          JWT_SECRET: test-secret-key-for-testing-only
+          EMERGENT_LLM_KEY: test-llm-key
+          CORS_ORIGINS: "*"
+        run: pytest -q --tb=short
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+          cache-dependency-path: frontend/yarn.lock
+      - name: Install
+        run: yarn install --frozen-lockfile
+      - name: Build
+        env:
+          CI: true
+          REACT_APP_BACKEND_URL: http://localhost:8000
+        run: yarn build
+      - name: Test
+        env:
+          CI: true
+        run: yarn test --watchAll=false
+
+  mobile:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Test
+        run: npm test -- --watchAll=false

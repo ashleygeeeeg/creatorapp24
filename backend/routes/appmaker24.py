@@ -28,8 +28,16 @@ def register(router: APIRouter) -> None:
             "webview_menus": [
                 {"title": "Home", "path": "/", "url": f"{public_web}/"},
                 {"title": "Login", "path": "/auth", "url": f"{public_web}/auth"},
-                {"title": "Dashboard", "path": "/dashboard", "url": f"{public_web}/dashboard"},
-                {"title": "Partner in Crime", "path": "/chat", "url": f"{public_web}/chat"},
+                {
+                    "title": "Dashboard",
+                    "path": "/dashboard",
+                    "url": f"{public_web}/dashboard",
+                },
+                {
+                    "title": "Partner in Crime",
+                    "path": "/chat",
+                    "url": f"{public_web}/chat",
+                },
             ],
             "docs": "https://github.com/ashleygeeeeg/creatorapp24/blob/main/docs/APPMAKER24.md",
         }

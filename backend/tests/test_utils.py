@@ -1,13 +1,13 @@
 """Tests for utility functions: password hashing, JWT tokens."""
+
 import os
 import pytest
 import jwt
 from datetime import datetime, timezone, timedelta
-from unittest.mock import patch
 
 # Set test JWT secret
-os.environ['JWT_SECRET'] = 'test-secret-key-for-testing-only'
-os.environ['JWT_EXPIRY_HOURS'] = '24'
+os.environ["JWT_SECRET"] = "test-secret-key-for-testing-only"
+os.environ["JWT_EXPIRY_HOURS"] = "24"
 
 from backend.server import (
     hash_password,
@@ -90,47 +90,53 @@ class TestJWTTokens:
         """Test that decode_token correctly decodes a valid token."""
         token = create_token("user123", "test@example.com")
         payload = decode_token(token)
-        assert payload['user_id'] == "user123"
-        assert payload['email'] == "test@example.com"
-        assert 'exp' in payload
-        assert 'iat' in payload
+        assert payload["user_id"] == "user123"
+        assert payload["email"] == "test@example.com"
+        assert "exp" in payload
+        assert "iat" in payload
 
     def test_decode_token_expired(self):
         """Test that decode_token raises error for expired token."""
         # Create a token that expired 1 hour ago
         payload = {
-            'user_id': 'user123',
-            'email': 'test@example.com',
-            'exp': datetime.now(timezone.utc) - timedelta(hours=1),
-            'iat': datetime.now(timezone.utc) - timedelta(hours=2)
+            "user_id": "user123",
+            "email": "test@example.com",
+            "exp": datetime.now(timezone.utc) - timedelta(hours=1),
+            "iat": datetime.now(timezone.utc) - timedelta(hours=2),
         }
         expired_token = jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALGORITHM)
-        
+
         with pytest.raises(Exception) as exc_info:
             decode_token(expired_token)
-        assert "Token expired" in str(exc_info.value) or "expired" in str(exc_info.value).lower()
+        assert (
+            "Token expired" in str(exc_info.value)
+            or "expired" in str(exc_info.value).lower()
+        )
 
     def test_decode_token_invalid_signature(self):
         """Test that decode_token raises error for invalid signature."""
         token = create_token("user123", "test@example.com")
         # Tamper with the token
         tampered_token = token[:-5] + "abcde"
-        
+
         with pytest.raises(Exception) as exc_info:
             decode_token(tampered_token)
-        assert "Invalid token" in str(exc_info.value) or "invalid" in str(exc_info.value).lower()
+        assert (
+            "Invalid token" in str(exc_info.value)
+            or "invalid" in str(exc_info.value).lower()
+        )
 
     def test_decode_token_wrong_secret(self):
         """Test that decode_token raises error for token with wrong secret."""
         wrong_secret = "wrong-secret-key"
         payload = {
-            'user_id': 'user123',
-            'email': 'test@example.com',
-            'exp': datetime.now(timezone.utc) + timedelta(hours=24),
-            'iat': datetime.now(timezone.utc)
+            "user_id": "user123",
+            "email": "test@example.com",
+            "exp": datetime.now(timezone.utc) + timedelta(hours=24),
+            "iat": datetime.now(timezone.utc),
         }
         token = jwt.encode(payload, wrong_secret, algorithm=JWT_ALGORITHM)
-        
+
         with pytest.raises(Exception):
             decode_token(token)
 
@@ -138,15 +144,15 @@ class TestJWTTokens:
         """Test token creation with special characters in user data."""
         token = create_token("user@123#$%", "test+alias@example.com")
         payload = decode_token(token)
-        assert payload['user_id'] == "user@123#$%"
-        assert payload['email'] == "test+alias@example.com"
+        assert payload["user_id"] == "user@123#$%"
+        assert payload["email"] == "test+alias@example.com"
 
     def test_token_expiry_time(self):
         """Test that token expiry is set correctly."""
         token = create_token("user123", "test@example.com")
         payload = decode_token(token)
-        exp_timestamp = payload['exp']
-        iat_timestamp = payload['iat']
+        exp_timestamp = payload["exp"]
+        iat_timestamp = payload["iat"]
         # Expiry should be approximately JWT_EXPIRY_HOURS after creation
         expiry_seconds = exp_timestamp - iat_timestamp
         expected_seconds = JWT_EXPIRY_HOURS * 3600
@@ -161,17 +167,17 @@ class TestJWTEdgeCases:
         """Test token creation with empty user_id."""
         token = create_token("", "test@example.com")
         payload = decode_token(token)
-        assert payload['user_id'] == ""
+        assert payload["user_id"] == ""
 
     def test_empty_email(self):
         """Test token creation with empty email."""
         token = create_token("user123", "")
         payload = decode_token(token)
-        assert payload['email'] == ""
+        assert payload["email"] == ""
 
     def test_none_values(self):
         """Test token creation with None values."""
         token = create_token(None, None)
         payload = decode_token(token)
-        assert payload['user_id'] is None
-        assert payload['email'] is None
+        assert payload["user_id"] is None
+        assert payload["email"] is None

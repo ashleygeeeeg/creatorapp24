@@ -1,5 +1,19 @@
-# Frontend (mirrored from ashleygeeeeg/Clone)
+# Frontend
 
-This directory is a mirror of the frontend application maintained in https://github.com/ashleygeeeeg/Clone. It contains a Create React App-based app configured to run with craco and Tailwind.
+React web app for CreatorApp24 / maligeeAi.
 
-To update/sync the frontend contents, run the repository's `scripts/mirror-from-clone.sh` or manually copy files from the Clone repository.
+## Run locally
+
+```bash
+cp .env.example .env.local
+yarn install
+yarn start
+```
+
+The UI defaults to `http://localhost:8000` for the API when `REACT_APP_BACKEND_URL` is unset.
+
+## Build
+
+```bash
+yarn build
+```
