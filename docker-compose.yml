@@ -3,11 +3,16 @@ services:
     build: ./backend
     ports:
       - '8000:8000'
-    env_file:
-      - .env
     environment:
       - MONGO_URL=mongodb://mongo:27017
       - DB_NAME=creatorapp24
+      - JWT_SECRET=${JWT_SECRET:-dev-secret-change-me}
+      - EMERGENT_LLM_KEY=${EMERGENT_LLM_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000}
+      - PUBLIC_WEB_URL=${PUBLIC_WEB_URL:-http://localhost:3000}
+      - PUBLIC_API_URL=${PUBLIC_API_URL:-http://localhost:8000}
+      - BACKEND_PUBLIC_URL=${BACKEND_PUBLIC_URL:-http://localhost:8000}
     depends_on:
       - mongo
 

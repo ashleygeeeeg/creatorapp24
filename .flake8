@@ -1,3 +1,9 @@
 [flake8]
-max-line-length = 88
+max-line-length = 120
 extend-ignore = E203, W503
+exclude = backend/emergentintegrations
+per-file-ignores =
+    backend/server.py: E402
+    backend/tests/*.py: E402
+
+
